@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7edf0" />
+  <title>The Spring Palace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="petal-layer" id="petals" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home">✿ The Spring Palace</a>
+    <div class="top-actions">
+      <span id="auth-status" class="auth-status">방문자 모드</span>
+      <button id="login-open" class="text-button">관리자 로그인</button>
+      <button id="logout" class="text-button hidden">로그아웃</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <p class="eyebrow">A LITTLE KINGDOM OF MY OWN</p>
+      <h1>Welcome to<br><em>My Spring Palace</em></h1>
+      <p class="hero-copy">나의 작은 세계에 오신 것을 환영합니다.</p>
+      <a class="enter-button" href="#rooms">궁전 둘러보기 <span>✧</span></a>
+      <div class="hero-note">EST. IN MY OWN LITTLE WORLD</div>
+    </section>
+
+    <section class="intro section-wrap">
+      <div class="section-heading">
+        <span class="ornament">❧</span>
+        <p class="eyebrow">A NOTE FROM THE OWNER</p>
+        <h2>이곳은 나의 작은 기록 보관소</h2>
+      </div>
+      <p id="welcome-text" class="intro-text">평범한 하루부터 오래 간직하고 싶은 순간까지, 나에 관한 이야기를 차곡차곡 모아두는 공간입니다.</p>
+    </section>
+
+    <section id="rooms" class="rooms section-wrap">
+      <div class="section-heading">
+        <p class="eyebrow">EXPLORE THE PALACE</p>
+        <h2>궁전의 방을 선택하세요</h2>
+        <p class="subheading">각 문을 열어 나의 이야기를 만나보세요.</p>
+      </div>
+      <div class="room-grid">
+        <button class="room-card" data-page="about"><span class="room-icon">♕</span><span class="room-no">01 / THE PORTRAIT ROOM</span><strong>About Me</strong><small>나의 자기소개</small></button>
+        <button class="room-card" data-page="history"><span class="room-icon">⌛</span><span class="room-no">02 / THE CHRONICLE</span><strong>My History</strong><small>나의 역사와 성장 기록</small></button>
+        <button class="room-card" data-page="pets"><span class="room-icon">❀</span><span class="room-no">03 / THE GARDEN</span><strong>My Pets</strong><small>나의 소중한 반려동물</small></button>
+        <button class="room-card" data-page="awards"><span class="room-icon">✧</span><span class="room-no">04 / THE TREASURY</span><strong>Achievements</strong><small>수상 내역과 성취</small></button>
+        <button class="room-card" data-page="travels"><span class="room-icon">✈</span><span class="room-no">05 / THE ATLAS ROOM</span><strong>My Travels</strong><small>여행 기록과 추억</small></button>
+        <button class="room-card" data-page="guestbook"><span class="room-icon">✉</span><span class="room-no">06 / THE GUEST HALL</span><strong>Guestbook</strong><small>방문자들의 코멘트</small></button>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <span>❦</span>
+      <p>“모든 순간은 나만의 이야기로 피어난다.”</p>
+      <small>A MEMORY IN BLOOM</small>
+    </section>
+    <footer>Made with flowers, memories & a little magic <span>✿</span></footer>
+  </main>
+
+  <section id="detail" class="detail-view hidden">
+    <div class="detail-inner">
+      <button id="back-home" class="back-button">← 궁전 메인으로</button>
+      <p id="detail-kicker" class="eyebrow"></p>
+      <h2 id="detail-title"></h2>
+      <div id="detail-content" class="detail-content"></div>
+    </div>
+  </section>
+
+  <dialog id="login-dialog" class="modal">
+    <form id="login-form" class="modal-card">
+      <button type="button" id="login-close" class="modal-close" aria-label="닫기">×</button>
+      <p class="eyebrow">THE OWNER'S KEY</p>
+      <h2>궁전 관리자 로그인</h2>
+      <p class="modal-help">관리자만 기록을 수정할 수 있습니다.</p>
+      <label>이메일<input id="email" type="email" required autocomplete="username" /></label>
+      <label>비밀번호<input id="password" type="password" required autocomplete="current-password" /></label>
+      <button class="enter-button full" type="submit">로그인</button>
+      <p id="login-message" class="form-message"></p>
+    </form>
+  </dialog>
+
+  <dialog id="edit-dialog" class="modal">
+    <form id="edit-form" class="modal-card wide">
+      <button type="button" id="edit-close" class="modal-close" aria-label="닫기">×</button>
+      <p class="eyebrow">ROYAL ARCHIVE</p>
+      <h2>궁전 기록 편집</h2>
+      <p class="modal-help">아래 내용을 수정하고 저장하세요. 이미지 주소 대신 글부터 채워도 괜찮아요.</p>
+      <label>첫 화면 소개글<textarea id="edit-welcome" rows="2"></textarea></label>
+      <label>자기소개<textarea id="edit-about" rows="4"></textarea></label>
+      <label>나의 역사<textarea id="edit-history" rows="4"></textarea></label>
+      <label>반려동물<textarea id="edit-pets" rows="4"></textarea></label>
+      <label>수상 내역<textarea id="edit-awards" rows="4"></textarea></label>
+      <label>여행 기록<textarea id="edit-travels" rows="4"></textarea></label>
+      <button class="enter-button full" type="submit">변경사항 저장</button>
+      <p id="edit-message" class="form-message"></p>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
